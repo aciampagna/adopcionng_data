@@ -579,31 +579,35 @@ const AGE_DATA_2025 = [
 
 // NNyA con adoptabilidad decretada por provincia (2020, fuente SENAF)
 // Calculados a partir de % regionales del relevamiento aplicados al total de 2.199
+// Estimación proporcional: se aplica la distribución del total de NNyA alojados
+// por provincia (Tabla 8, SENAF 2020, n=9.754 — suma de columnas "0 a 17 años"
+// y "18 y más años") al total de NNyA con adoptabilidad decretada (n=2.199).
+// No existe dato geográfico publicado para adoptabilidad decretada.
 const PROV_DATA = [
-  {id:"BA",name:"Buenos Aires",nnya:785,region:"BA-CABA"},
-  {id:"CABA",name:"C.A.B.A.",nnya:254,region:"BA-CABA"},
-  {id:"CB",name:"Córdoba",nnya:null,region:"Centro"},
-  {id:"SF",name:"Santa Fe",nnya:226,region:"Centro"},
-  {id:"ER",name:"Entre Ríos",nnya:150,region:"Centro"},
-  {id:"SL",name:"San Luis",nnya:4,region:"Cuyo"},
-  {id:"SJ",name:"San Juan",nnya:64,region:"Cuyo"},
-  {id:"MZ",name:"Mendoza",nnya:140,region:"Cuyo"},
-  {id:"LR",name:"La Rioja",nnya:5,region:"Cuyo"},
-  {id:"SA",name:"Salta",nnya:120,region:"NOA"},
-  {id:"JJ",name:"Jujuy",nnya:20,region:"NOA"},
-  {id:"TU",name:"Tucumán",nnya:52,region:"NOA"},
-  {id:"SE",name:"Stgo. del Estero",nnya:28,region:"NOA"},
-  {id:"CT",name:"Catamarca",nnya:10,region:"NOA"},
-  {id:"CH",name:"Chaco",nnya:89,region:"NEA"},
-  {id:"CO",name:"Corrientes",nnya:16,region:"NEA"},
-  {id:"MI",name:"Misiones",nnya:10,region:"NEA"},
-  {id:"FM",name:"Formosa",nnya:18,region:"NEA"},
-  {id:"NQ",name:"Neuquén",nnya:100,region:"Patagonia"},
-  {id:"RN",name:"Río Negro",nnya:27,region:"Patagonia"},
-  {id:"LP",name:"La Pampa",nnya:56,region:"Patagonia"},
-  {id:"CH2",name:"Chubut",nnya:10,region:"Patagonia"},
-  {id:"SC",name:"Santa Cruz",nnya:10,region:"Patagonia"},
-  {id:"TF",name:"Tierra del Fuego",nnya:5,region:"Patagonia"},
+  {id:"BA",  name:"Buenos Aires",     nnya:870, region:"BA-CABA"},
+  {id:"CABA",name:"C.A.B.A.",         nnya:204, region:"BA-CABA"},
+  {id:"CB",  name:"Córdoba",          nnya:142, region:"Centro"},
+  {id:"SF",  name:"Santa Fe",         nnya:236, region:"Centro"},
+  {id:"ER",  name:"Entre Ríos",       nnya:102, region:"Centro"},
+  {id:"SL",  name:"San Luis",         nnya:8,   region:"Cuyo"},
+  {id:"SJ",  name:"San Juan",         nnya:22,  region:"Cuyo"},
+  {id:"MZ",  name:"Mendoza",          nnya:143, region:"Cuyo"},
+  {id:"LR",  name:"La Rioja",         nnya:7,   region:"Cuyo"},
+  {id:"SA",  name:"Salta",            nnya:50,  region:"NOA"},
+  {id:"JJ",  name:"Jujuy",            nnya:24,  region:"NOA"},
+  {id:"TU",  name:"Tucumán",          nnya:76,  region:"NOA"},
+  {id:"SE",  name:"Stgo. del Estero", nnya:28,  region:"NOA"},
+  {id:"CT",  name:"Catamarca",        nnya:8,   region:"NOA"},
+  {id:"CH",  name:"Chaco",            nnya:32,  region:"NEA"},
+  {id:"CO",  name:"Corrientes",       nnya:30,  region:"NEA"},
+  {id:"MI",  name:"Misiones",         nnya:58,  region:"NEA"},
+  {id:"FM",  name:"Formosa",          nnya:14,  region:"NEA"},
+  {id:"NQ",  name:"Neuquén",          nnya:37,  region:"Patagonia"},
+  {id:"RN",  name:"Río Negro",        nnya:23,  region:"Patagonia"},
+  {id:"LP",  name:"La Pampa",         nnya:25,  region:"Patagonia"},
+  {id:"CH2", name:"Chubut",           nnya:20,  region:"Patagonia"},
+  {id:"SC",  name:"Santa Cruz",       nnya:14,  region:"Patagonia"},
+  {id:"TF",  name:"Tierra del Fuego", nnya:25,  region:"Patagonia"},
 ];
 
 const maxNnya = Math.max(...PROV_DATA.filter(p=>p.nnya).map(p=>p.nnya));
@@ -1021,8 +1025,8 @@ function App() {
               <span>Más NNyA</span>
             </div>
             <p style={{ fontFamily:"'DM Mono',monospace", fontSize:'0.6rem', color:'var(--muted)', marginTop:'0.5rem', lineHeight:1.5 }}>
-              Nota: datos estimados a partir del relevamiento SENAF 2020.<br/>
-              Gris = sin dato desagregado disponible.
+              Estimación proporcional basada en Tabla 8 (SENAF 2020, n=9.754).<br/>
+              No existe dato geográfico publicado para adoptabilidad decretada.
             </p>
           </div>
           <div>
@@ -1045,12 +1049,7 @@ function App() {
                   <span className="prov-count">{p.nnya}</span>
                 </div>
               ))}
-              <div className="prov-row" style={{ opacity:0.5 }}>
-                <div className="prov-dot" style={{ background:'#ddd5c0' }} />
-                <span className="prov-name">Córdoba</span>
-                <div className="prov-bar-wrap" />
-                <span className="prov-count">s/d</span>
-              </div>
+
             </div>
           </div>
         </div>
