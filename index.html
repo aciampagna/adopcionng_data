@@ -32,14 +32,14 @@
     }
 
     :root {
-      --ink: #0e0d0b;
-      --paper: #f5f0e8;
-      --paper2: #ede8dc;
-      --red: #c0392b;
-      --red-light: #e8d5d3;
-      --gold: #b8860b;
-      --muted: #6b6560;
-      --border: #ccc5b5;
+      --ink: #10629c;
+      --paper: #faf4f1;
+      --paper2: #edf4ed;
+      --red: #f25d41;
+      --red-light: #f2b2a8;
+      --gold: #fcb947;
+      --muted: #5f6b75;
+      --border: #d9d2c4;
       --white: #fff;
     }
 
@@ -108,7 +108,7 @@
       font-family: 'DM Sans', sans-serif;
       font-size: clamp(1rem, 2.5vw, 1.3rem);
       font-weight: 300;
-      color: rgba(245, 240, 232, 0.7);
+      color: rgba(249, 244, 241, 0.7);
       max-width: 540px;
       line-height: 1.7;
       opacity: 0;
@@ -128,7 +128,7 @@
       font-family: 'Playfair Display', serif;
       font-size: clamp(4rem, 15vw, 12rem);
       font-weight: 900;
-      color: rgba(192, 57, 43, 0.18);
+      color: rgba(242, 93, 65, 0.18);
       line-height: 1;
     }
 
@@ -136,7 +136,7 @@
       font-family: 'DM Mono', monospace;
       font-size: 0.65rem;
       letter-spacing: 0.15em;
-      color: rgba(245, 240, 232, 0.4);
+      color: rgba(249, 244, 241, 0.4);
       text-transform: uppercase;
     }
 
@@ -147,7 +147,7 @@
       font-family: 'DM Mono', monospace;
       font-size: 0.65rem;
       letter-spacing: 0.15em;
-      color: rgba(245, 240, 232, 0.3);
+      color: rgba(249, 244, 241, 0.3);
       text-transform: uppercase;
       opacity: 0;
       animation: fadeUp 1s 1.2s forwards;
@@ -349,7 +349,7 @@
     .legend-bar {
       height: 10px;
       flex: 1;
-      background: linear-gradient(to right, #f5c5c0, #c0392b);
+      background: linear-gradient(to right, #f2b2a8, #f25d41);
       border-radius: 2px;
     }
 
@@ -422,11 +422,11 @@
     }
 
     .cliff-section .section-label {
-      color: rgba(245, 240, 232, 0.4);
+      color: rgba(249, 244, 241, 0.4);
     }
 
     .cliff-section .section-label::after {
-      background: rgba(245, 240, 232, 0.15);
+      background: rgba(249, 244, 241, 0.15);
     }
 
     .cliff-section .section-title {
@@ -434,12 +434,12 @@
     }
 
     .cliff-section .section-body {
-      color: rgba(245, 240, 232, 0.55);
+      color: rgba(249, 244, 241, 0.55);
     }
 
     .cliff-section .chart-card {
-      background: rgba(245, 240, 232, 0.04);
-      border-color: rgba(245, 240, 232, 0.1);
+      background: rgba(249, 244, 241, 0.04);
+      border-color: rgba(249, 244, 241, 0.1);
     }
 
     .cliff-section .chart-card h3 {
@@ -447,7 +447,7 @@
     }
 
     .cliff-section .chart-card .chart-note {
-      color: rgba(245, 240, 232, 0.4);
+      color: rgba(249, 244, 241, 0.4);
     }
 
     /* ── UNKNOWN SECTION ── */
@@ -480,7 +480,7 @@
     .unknown-band .year-tag {
       display: inline-block;
       margin-top: 2rem;
-      border: 1px solid rgba(245, 240, 232, 0.4);
+      border: 1px solid rgba(249, 244, 241, 0.4);
       padding: 0.5rem 1.5rem;
       font-family: 'DM Mono', monospace;
       font-size: 0.7rem;
@@ -492,7 +492,7 @@
     .footer {
       background: var(--ink);
       padding: 3rem 2rem;
-      color: rgba(245, 240, 232, 0.4);
+      color: rgba(249, 244, 241, 0.4);
       font-family: 'DM Mono', monospace;
       font-size: 0.65rem;
       line-height: 1.8;
@@ -501,7 +501,7 @@
     }
 
     .footer a {
-      color: rgba(245, 240, 232, 0.6);
+      color: rgba(249, 244, 241, 0.6);
       text-decoration: none;
     }
 
@@ -682,11 +682,12 @@
     const maxNnya = Math.max(...PROV_DATA.filter(p => p.nnya).map(p => p.nnya));
 
     function colorForProv(nnya) {
-      if (!nnya) return '#ddd5c0';
+      if (!nnya) return '#d9d2c4';
       const t = nnya / maxNnya;
-      const r = Math.round(245 - t * (245 - 192));
-      const g = Math.round(197 - t * (197 - 57));
-      const b = Math.round(197 - t * (197 - 43));
+      // Interpola de salmón claro (#f2b2a8) a coral (#f25d41)
+      const r = 242;
+      const g = Math.round(178 - t * (178 - 93));
+      const b = Math.round(168 - t * (168 - 65));
       return `rgb(${r},${g},${b})`;
     }
 
@@ -727,7 +728,7 @@
       useEffect(() => {
         if (chartRef.current) chartRef.current.destroy();
         const grid = dark ? 'rgba(255,255,255,0.06)' : 'rgba(0,0,0,0.06)';
-        const tick = dark ? 'rgba(245,240,232,0.4)' : '#6b6560';
+        const tick = dark ? 'rgba(249,244,241,0.4)' : '#5f6b75';
         chartRef.current = new Chart(ref.current, {
           type: 'line',
           data: { labels, datasets: datasets.map(d => ({ ...d, tension: 0.35, pointRadius: 5, pointHoverRadius: 7 })) },
@@ -735,7 +736,7 @@
             responsive: true, maintainAspectRatio: false,
             plugins: {
               legend: { display: false }, tooltip: {
-                backgroundColor: '#0e0d0b',
+                backgroundColor: '#10629c',
                 titleFont: { family: 'DM Mono', size: 11 },
                 bodyFont: { family: 'DM Mono', size: 12 },
                 callbacks: { label: ctx => ` ${ctx.dataset.label}: ${ctx.parsed.y.toLocaleString('es-AR')}` }
@@ -766,7 +767,7 @@
       useEffect(() => {
         if (chartRef.current) chartRef.current.destroy();
         const grid = dark ? 'rgba(255,255,255,0.06)' : 'rgba(0,0,0,0.06)';
-        const tick = dark ? 'rgba(245,240,232,0.4)' : '#6b6560';
+        const tick = dark ? 'rgba(249,244,241,0.4)' : '#5f6b75';
         chartRef.current = new Chart(ref.current, {
           type: 'bar',
           data: { labels, datasets: datasets.map(d => ({ ...d, borderRadius: 2 })) },
@@ -774,7 +775,7 @@
             responsive: true, maintainAspectRatio: false,
             plugins: {
               legend: { display: false }, tooltip: {
-                backgroundColor: '#0e0d0b',
+                backgroundColor: '#10629c',
                 titleFont: { family: 'DM Mono', size: 11 },
                 bodyFont: { family: 'DM Mono', size: 12 },
                 callbacks: { label: ctx => ` ${ctx.dataset.label}: ${ctx.parsed.y.toLocaleString('es-AR')}` }
@@ -827,7 +828,7 @@
                 <div className="age-track">
                   <div className="age-fill" style={{
                     width: `${d.pct}%`,
-                    background: d.pct > 50 ? '#1D9E75' : d.pct > 15 ? '#b8860b' : '#c0392b'
+                    background: d.pct > 50 ? '#10629c' : d.pct > 15 ? '#fcb947' : '#f25d41'
                   }}>
                     {d.pct > 12 && <span>{d.pct.toFixed(1)}%</span>}
                   </div>
@@ -876,7 +877,7 @@
           {provinces.map(p => {
             const provData = PROV_DATA.find(x => x.id === p.id);
             const nnya = provData?.nnya;
-            const fill = highlighted === p.id ? '#b8860b' : colorForProv(nnya);
+            const fill = highlighted === p.id ? '#fcb947' : colorForProv(nnya);
             return (
               <path
                 key={p.id}
@@ -1004,17 +1005,17 @@
 
             {/* Gráfico principal */}
             <Legend items={[
-              { label: 'Postulantes totales', color: '#3266ad' },
-              { label: 'Postulantes disponibles', color: '#1D9E75' },
-              { label: 'NNyA adoptabilidad decretada (único dato: 2020)', color: '#c0392b' },
+              { label: 'Postulantes totales', color: '#97bee5' },
+              { label: 'Postulantes disponibles', color: '#10629c' },
+              { label: 'NNyA adoptabilidad decretada (único dato: 2020)', color: '#f25d41' },
             ]} />
             <LineChart
               id="mainLine"
               labels={YEARS.map(String)}
               datasets={[
-                { label: 'Postulantes totales', data: POSTULANTES_TOTAL, borderColor: '#3266ad', backgroundColor: 'rgba(50,102,173,0.08)', fill: true },
-                { label: 'Postulantes disponibles', data: POSTULANTES_DISP, borderColor: '#1D9E75', backgroundColor: 'transparent' },
-                { label: 'NNyA adoptabilidad decretada', data: NNYA_ADOPTABILIDAD, borderColor: '#c0392b', backgroundColor: 'transparent', borderDash: [6, 4], pointStyle: 'triangle', pointRadius: 8 },
+                { label: 'Postulantes totales', data: POSTULANTES_TOTAL, borderColor: '#97bee5', backgroundColor: 'rgba(151,190,229,0.08)', fill: true },
+                { label: 'Postulantes disponibles', data: POSTULANTES_DISP, borderColor: '#10629c', backgroundColor: 'transparent' },
+                { label: 'NNyA adoptabilidad decretada', data: NNYA_ADOPTABILIDAD, borderColor: '#f25d41', backgroundColor: 'transparent', borderDash: [6, 4], pointStyle: 'triangle', pointRadius: 8 },
               ]}
               note="Fuente: DNRUA (postulantes) · SENAF/UNICEF Relevamiento 2020 (NNyA adoptabilidad). El dato de adoptabilidad decretada no se publica de forma continua."
             />
@@ -1051,17 +1052,17 @@
               En 2025, ese número cayó al 27,7%. La realidad es que muchos de los niños que esperan
               conforman un grupo de hermanos.        </p>
             <Legend items={[
-              { label: 'Solo 1 niño', color: '#c0392b' },
-              { label: 'Hasta 2 niños', color: '#b8860b' },
-              { label: '3 o más', color: '#1D9E75' },
+              { label: 'Solo 1 niño', color: '#f25d41' },
+              { label: 'Hasta 2 niños', color: '#fcb947' },
+              { label: '3 o más', color: '#10629c' },
             ]} />
             <BarChart
               id="cantBar"
               labels={['2020', '2021', '2022', '2023', '2024', '2025']}
               datasets={[
-                { label: 'Solo 1 niño', data: [48.80, 52.75, 56.88, 63.39, 68.43, 72.32], backgroundColor: '#c0392b' },
-                { label: 'Hasta 2 niños', data: [47.97, 44.69, 40.95, 35.45, 30.54, 26.63], backgroundColor: '#b8860b' },
-                { label: '3 o más', data: [3.23, 2.56, 2.16, 1.15, 1.03, 1.05], backgroundColor: '#1D9E75' },
+                { label: 'Solo 1 niño', data: [48.80, 52.75, 56.88, 63.39, 68.43, 72.32], backgroundColor: '#f25d41' },
+                { label: 'Hasta 2 niños', data: [47.97, 44.69, 40.95, 35.45, 30.54, 26.63], backgroundColor: '#fcb947' },
+                { label: '3 o más', data: [3.23, 2.56, 2.16, 1.15, 1.03, 1.05], backgroundColor: '#10629c' },
               ]}
               note="% de legajos según cantidad máxima de NNyA aceptados. Fuente: DNRUA."
               stacked
@@ -1138,15 +1139,15 @@
                 El sistema vincula mejor. El problema sigue siendo la escasez de postulantes para perfiles específicos.
               </p>
               <Legend items={[
-                { label: 'Adopciones', color: '#3266ad' },
-                { label: 'Guardas preadoptivas', color: '#1D9E75' },
+                { label: 'Adopciones', color: '#97bee5' },
+                { label: 'Guardas preadoptivas', color: '#10629c' },
               ]} />
               <BarChart
                 id="guardasBar"
                 labels={GUARDAS_ADOPCIONES.map(d => d.y === 2026 ? '2026*' : String(d.y))}
                 datasets={[
-                  { label: 'Adopciones', data: GUARDAS_ADOPCIONES.map(d => d.a), backgroundColor: '#3266ad' },
-                  { label: 'Guardas preadoptivas', data: GUARDAS_ADOPCIONES.map(d => d.g), backgroundColor: '#1D9E75' },
+                  { label: 'Adopciones', data: GUARDAS_ADOPCIONES.map(d => d.a), backgroundColor: '#97bee5' },
+                  { label: 'Guardas preadoptivas', data: GUARDAS_ADOPCIONES.map(d => d.g), backgroundColor: '#10629c' },
                 ]}
                 note="* 2026 dato parcial a marzo. Fuente: DNRUA — corresponde a legajos registrados en la red federal."
                 stacked
@@ -1175,10 +1176,10 @@
                 <div key={d.year} style={{ background: 'var(--white)', border: '1px solid var(--border)', borderRadius: 4, padding: '1.25rem' }}>
                   <div style={{ fontFamily: "'DM Mono',monospace", fontSize: '0.65rem', color: 'var(--muted)', marginBottom: '0.75rem', textTransform: 'uppercase', letterSpacing: '0.1em' }}>{d.year}</div>
                   <div style={{ height: 8, background: 'var(--paper2)', borderRadius: 3, overflow: 'hidden', marginBottom: '0.5rem' }}>
-                    <div style={{ width: `${d.si}%`, height: '100%', background: '#1D9E75', borderRadius: 3 }} />
+                    <div style={{ width: `${d.si}%`, height: '100%', background: '#10629c', borderRadius: 3 }} />
                   </div>
                   <div style={{ display: 'flex', justifyContent: 'space-between', fontFamily: "'DM Mono',monospace", fontSize: '0.7rem' }}>
-                    <span style={{ color: '#1D9E75', fontWeight: 500 }}>Acepta: {d.si}%</span>
+                    <span style={{ color: '#10629c', fontWeight: 500 }}>Acepta: {d.si}%</span>
                     <span style={{ color: 'var(--muted)' }}>No acepta: {d.no}%</span>
                   </div>
                 </div>
@@ -1188,13 +1189,13 @@
 
           {/* ── CALL TO ACTION ── */}
           <div style={{ background: 'var(--ink)', padding: '6rem 2rem', textAlign: 'center' }}>
-            <p style={{ fontFamily: "'DM Mono',monospace", fontSize: '0.65rem', letterSpacing: '0.2em', textTransform: 'uppercase', color: 'rgba(245,240,232,0.4)', marginBottom: '1.5rem' }}>
+            <p style={{ fontFamily: "'DM Mono',monospace", fontSize: '0.65rem', letterSpacing: '0.2em', textTransform: 'uppercase', color: 'rgba(249,244,241,0.4)', marginBottom: '1.5rem' }}>
               Si querés hacer algo
             </p>
             <h2 style={{ fontFamily: "'Playfair Display', serif", fontSize: 'clamp(1.8rem, 5vw, 3rem)', color: 'var(--paper)', fontWeight: 700, lineHeight: 1.2, marginBottom: '1.5rem', maxWidth: 600, margin: '0 auto 1.5rem' }}>
               El sistema necesita más personas dispuestas a <em style={{ color: 'var(--red)', fontStyle: 'italic' }}>elegir</em> a los que nadie elige.
             </h2>
-            <p style={{ fontFamily: "'DM Sans',sans-serif", fontWeight: 300, color: 'rgba(245,240,232,0.55)', maxWidth: 480, margin: '0 auto 2.5rem', lineHeight: 1.8, fontSize: '0.95rem' }}>
+            <p style={{ fontFamily: "'DM Sans',sans-serif", fontWeight: 300, color: 'rgba(249,244,241,0.55)', maxWidth: 480, margin: '0 auto 2.5rem', lineHeight: 1.8, fontSize: '0.95rem' }}>
               Adolescentes. Niños con discapacidad. Grupos de hermanos. Son los que más esperan y los que menos postulantes aceptan.
             </p>
             <a
@@ -1203,7 +1204,7 @@
               rel="noopener noreferrer"
               style={{
                 display: 'inline-block',
-                border: '1px solid rgba(245,240,232,0.4)',
+                border: '1px solid rgba(249,244,241,0.4)',
                 color: 'var(--paper)',
                 padding: '0.85rem 2.5rem',
                 fontFamily: "'DM Mono',monospace",
@@ -1213,8 +1214,8 @@
                 textDecoration: 'none',
                 transition: 'background 0.2s, border-color 0.2s',
               }}
-              onMouseEnter={e => { e.target.style.background = 'rgba(192,57,43,0.2)'; e.target.style.borderColor = 'var(--red)'; }}
-              onMouseLeave={e => { e.target.style.background = 'transparent'; e.target.style.borderColor = 'rgba(245,240,232,0.4)'; }}
+              onMouseEnter={e => { e.target.style.background = 'rgba(242,93,65,0.2)'; e.target.style.borderColor = 'var(--red)'; }}
+              onMouseLeave={e => { e.target.style.background = 'transparent'; e.target.style.borderColor = 'rgba(249,244,241,0.4)'; }}
             >
               Más información → adopcionng.org.ar
             </a>
@@ -1225,7 +1226,7 @@
             <p>Datos: <a href="https://www.argentina.gob.ar/adopcion/estadisticas">DNRUA</a> (2020–2026) · <a href="https://www.unicef.org/argentina/">SENAF / UNICEF</a> Relevamiento Nacional NNyA sin cuidados parentales (2020)</p>
             <p style={{ marginTop: '0.5rem' }}>El dato de NNyA con adoptabilidad decretada corresponde al corte del 30/11/2020. No existe serie continua publicada.</p>
             <p style={{ marginTop: '0.5rem' }}>Elaboración propia con fines informativos · 2026</p>
-            <div style={{ marginTop: '2rem', paddingTop: '1.5rem', borderTop: '1px solid rgba(245,240,232,0.1)', display: 'flex', justifyContent: 'center' }}>
+            <div style={{ marginTop: '2rem', paddingTop: '1.5rem', borderTop: '1px solid rgba(249,244,241,0.1)', display: 'flex', justifyContent: 'center' }}>
               <a
                 href="https://www.adopcionng.org.ar/"
                 target="_blank"
